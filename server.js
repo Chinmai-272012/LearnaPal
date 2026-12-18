@@ -9,7 +9,7 @@ try { // tiny .env loader (no dotenv needed)
   });
 } catch (e) {}
 
-const { handle, corsHeaders } = require("./lib/handler");
+const { handle, corsHeaders } = require("./handler.js");
 // Only these files are ever served (so .env, server.js and lib/ stay private)
 const FILES = { "/": "index.html", "/index.html": "index.html", "/404.html": "404.html", "/config.js": "config.js", "/claude-shim.js": "claude-shim.js", "/manifest.webmanifest": "manifest.webmanifest", "/icon.svg": "icon.svg", "/icon-192.png": "icon-192.png", "/icon-512.png": "icon-512.png" };
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png" };
